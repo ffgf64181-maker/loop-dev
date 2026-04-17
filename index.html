@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loop.dev</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-panel">
+      <div class="brand-lockup">
+        <p class="eyebrow">Loop.dev</p>
+        <h1>Share coding videos with your friends</h1>
+        <p class="auth-copy">A lightweight coding social app you can run locally, log into, post short dev videos, comment, and like.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+          <button id="showLogin" class="auth-tab is-active" type="button">Log in</button>
+          <button id="showSignup" class="auth-tab" type="button">Sign up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label class="field">
+            <span>Email or username</span>
+            <input name="identifier" type="text" placeholder="devfriend or dev@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" placeholder="Password" required>
+          </label>
+          <button class="primary-button" type="submit">Enter Loop.dev</button>
+        </form>
+
+        <form id="signupForm" class="auth-form is-hidden">
+          <label class="field">
+            <span>Username</span>
+            <input name="name" type="text" placeholder="CodeNova" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" placeholder="dev@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" placeholder="Create a password" required>
+          </label>
+          <button class="primary-button" type="submit">Create account</button>
+        </form>
+
+        <p id="authMessage" class="auth-message" aria-live="polite"></p>
+        <p class="auth-hint">Demo login: demo / demo123</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-copy">
+        <p class="eyebrow">Coding Social</p>
+        <h2>Loop.dev feed</h2>
+        <p id="welcomeText" class="welcome-text"></p>
+      </div>
+
+      <div class="top-bar-actions">
+        <button id="logoutButton" class="secondary-button" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="app-grid">
+      <aside class="left-rail">
+        <section class="panel hero-panel">
+          <p class="eyebrow">Built For Friends</p>
+          <h3>Post project demos, bug fixes, and quick coding wins.</h3>
+          <p>Everything now saves to one shared server, so posts, likes, comments, and accounts persist between refreshes.</p>
+          <p class="local-note">To share the same feed, everyone needs to open the same running server instead of separate zip copies.</p>
+        </section>
+
+        <section class="panel stats-panel">
+          <div>
+            <span class="stat-label">Posts</span>
+            <strong id="postCount">0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Creators</span>
+            <strong id="creatorCount">0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Comments</span>
+            <strong id="commentCount">0</strong>
+          </div>
+        </section>
+      </aside>
+
+      <section class="main-column">
+        <section class="panel composer-panel">
+          <div class="composer-header">
+            <div>
+              <p class="eyebrow">New Post</p>
+              <h3>Upload a coding video</h3>
+            </div>
+            <p class="composer-note">Log in first to post, like, and comment. Only the uploader can delete their own video.</p>
+          </div>
+
+          <form id="composerForm" class="composer-form">
+            <div class="composer-grid">
+              <label class="field">
+                <span>Title</span>
+                <input id="titleInput" name="title" type="text" placeholder="Built a dark mode toggle in React" maxlength="80" required>
+              </label>
+
+              <label class="field">
+                <span>Stack</span>
+                <input id="stackInput" name="stack" type="text" placeholder="React, Node, Python..." maxlength="40" required>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Caption</span>
+              <textarea id="captionInput" name="caption" rows="3" maxlength="220" placeholder="Show what you built, what problem you solved, or what you learned."></textarea>
+            </label>
+
+            <label class="upload-dropzone">
+              <input id="videoInput" name="video" type="file" accept="video/*" required>
+              <span class="upload-title">Choose a video</span>
+              <span id="selectedFileName" class="upload-subtitle">MP4, WebM, or another browser-supported video file</span>
+            </label>
+
+            <div class="composer-actions">
+              <button class="primary-button" type="submit">Post video</button>
+              <p id="composerMessage" class="composer-message" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="feed-header">
+          <div>
+            <p class="eyebrow">Feed</p>
+            <h3>Recent coding clips</h3>
+          </div>
+        </section>
+
+        <section id="emptyState" class="panel empty-state is-hidden">
+          <p class="eyebrow">Nothing posted yet</p>
+          <h3>Upload the first coding video</h3>
+          <p>Your feed will show project demos, setup tips, debugging clips, and anything else you and your friends want to share.</p>
+        </section>
+
+        <section id="feed" class="feed" aria-live="polite"></section>
+      </section>
+    </main>
+  </div>
+
+  <template id="postTemplate">
+    <article class="post-card">
+      <div class="post-media">
+        <video controls playsinline preload="metadata"></video>
+      </div>
+
+      <div class="post-body">
+        <div class="post-head">
+          <div>
+            <p class="post-stack"></p>
+            <h3 class="post-title"></h3>
+            <p class="post-meta"></p>
+          </div>
+          <button class="delete-button is-hidden" type="button">Delete</button>
+        </div>
+
+        <p class="post-caption"></p>
+
+        <div class="post-actions">
+          <button class="action-button like-button" type="button">
+            <span class="action-label">Like</span>
+            <span class="like-count">0</span>
+          </button>
+          <span class="comment-pill">
+            <span class="action-label">Comments</span>
+            <span class="comment-count">0</span>
+          </span>
+        </div>
+
+        <section class="comments-section">
+          <form class="comment-form">
+            <label class="sr-only">Add a comment</label>
+            <input class="comment-input" name="comment" type="text" maxlength="160" placeholder="Write a comment..." required>
+            <button class="secondary-button" type="submit">Comment</button>
+          </form>
+          <div class="comments-list"></div>
+        </section>
+      </div>
+    </article>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>

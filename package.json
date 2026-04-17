@@ -1,0 +1,9 @@
+{
+  "name": "loop-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loop.dev shared coding social app",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
